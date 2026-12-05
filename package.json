@@ -1,0 +1,13 @@
+{
+  "name": "the-great-man-concept-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:portfolio": "npm run dev --workspace @tgm/portfolio",
+    "build:portfolio": "npm run build --workspace @tgm/portfolio",
+    "preview:portfolio": "npm run preview --workspace @tgm/portfolio"
+  }
+}
