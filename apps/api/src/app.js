@@ -1,0 +1,17 @@
+const express = require('express');
+const cors = require('cors');
+const helmet = require('helmet');
+const morgan = require('morgan');
+const rateLimit = require('express-rate-limit');
+const app = express();
+const allowedOrigins = (process.env.CLIENT_ORIGINS || '').split(',').map(value=>value.trim()).filter(Boolean);
+app.disable('x-powered-by');
+app.use(helmet());
+app.use(cors({origin(origin,callback){if(!origin || allowedOrigins.includes(origin)) return callback(null,true); return callback(new Error('Origin not allowed by CORS'));},credentials:true}));
+app.use(express.json({limit:'1mb'}));
+if(process.env.NODE_ENV !== 'production') app.use(morgan('dev'));
+app.use('/api',rateLimit({windowMs:15*60*1000,limit:180,standardHeaders:true,legacyHeaders:false}));
+app.get('/api/health',(req,res)=>res.status(200).json({success:true,message:'Portfolio API is running'}));
+app.use((req,res)=>res.status(404).json({success:false,message:'Route not found'}));
+app.use((error,req,res,next)=>{console.error(error);res.status(error.status||500).json({success:false,message:process.env.NODE_ENV==='production'?'An unexpected error occurred':error.message});});
+module.exports=app;
