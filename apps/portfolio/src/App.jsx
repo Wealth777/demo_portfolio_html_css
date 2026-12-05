@@ -29,7 +29,7 @@ const projects = [
     description: 'A student-focused marketplace concept connecting campus vendors with buyers.',
     contribution: 'Fullstack development',
     stack: ['React', 'Node.js', 'Express', 'MongoDB', 'Redux Toolkit'],
-    github: 'https://github.com/Wealth777/school-management-system',
+    github: '',
     accent: 'lime'
   },
   {
@@ -172,7 +172,7 @@ function ProjectDetail() {
   const { slug } = useParams();
   const project = projects.find(item => item.slug === slug);
   if (!project) return <main className="page-shell section-shell"><h1>Project not found.</h1><Link to="/projects" className="text-link">Back to projects <ArrowRight size={16} /></Link></main>;
-  return <main className="page-shell section-shell detail-page"><Link to="/projects" className="back-link"><ArrowLeft size={16} /> All projects</Link><span className="eyebrow">PROJECT / {project.number}</span><h1>{project.name}<span className="red-dot">.</span></h1><p className="detail-lead">{project.description}</p><div className={`detail-visual accent-${project.accent}`}><div className="visual-shape"><span>{project.name.slice(0, 1)}</span></div><span>{project.type.toUpperCase()}</span></div><div className="detail-columns"><section><span className="eyebrow">OVERVIEW</span><h2>About the project</h2><p>{project.description}</p><p><strong>My contribution:</strong> {project.contribution}.</p></section><section><span className="eyebrow">TECHNOLOGY</span><div className="tag-row detail-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div><a className="button button-primary" href={project.github} target="_blank" rel="noreferrer">View source on GitHub <Github size={17} /></a></section></div></main>;
+  return <main className="page-shell section-shell detail-page"><Link to="/projects" className="back-link"><ArrowLeft size={16} /> All projects</Link><span className="eyebrow">PROJECT / {project.number}</span><h1>{project.name}<span className="red-dot">.</span></h1><p className="detail-lead">{project.description}</p><div className={`detail-visual accent-${project.accent}`}><div className="visual-shape"><span>{project.name.slice(0, 1)}</span></div><span>{project.type.toUpperCase()}</span></div><div className="detail-columns"><section><span className="eyebrow">OVERVIEW</span><h2>About the project</h2><p>{project.description}</p><p><strong>My contribution:</strong> {project.contribution}.</p></section><section><span className="eyebrow">TECHNOLOGY</span><div className="tag-row detail-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>{project.github && <a className="button button-primary" href={project.github} target="_blank" rel="noreferrer">View source on GitHub <Github size={17} /></a>}</section></div></main>;
 }
 
 function Journal() {
